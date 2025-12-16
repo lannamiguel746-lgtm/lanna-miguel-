@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - AutoPrime Motors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="../index.html" class="logo">
+                <img src="../images/logo.png" alt="AutoPrime Motors">
+                <div class="logo-text">
+                    <h1>AutoPrime</h1>
+                    <p>SemiNovos</p>
+                </div>
+            </a>
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login">Entrar</button>
+                <button class="btn-register">Cadastrar</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <h3>Entre em Contato</h3>
+            <div class="contact-content">
+                <!-- CONTACT INFO -->
+                <div class="contact-info">
+                    <h4>Informações de Contato</h4>
+                    
+                    <div class="info-item">
+                        <strong>📞 Telefone</strong>
+                        <p>(11) 3000-0000</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>📧 Email</strong>
+                        <p>contato@autoprime.com</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>📍 Endereço</strong>
+                        <p>Rua das Flores, 123<br>São Paulo, SP 01234-567</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>🕐 Horário de Atendimento</strong>
+                        <p>
+                            Segunda a Sexta: 9h - 18h<br>
+                            Sábado: 9h - 13h<br>
+                            Domingo: Fechado
+                        </p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>🌐 Redes Sociais</strong>
+                        <p>
+                            Facebook: @AutoPrimeMotors<br>
+                            Instagram: @AutoPrimeMotors<br>
+                            WhatsApp: (11) 99999-9999
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CONTACT FORM -->
+                <div class="contact-info">
+                    <h4>Envie uma Mensagem</h4>
+                    <form onsubmit="alert('Obrigado por entrar em contato! Em breve retornaremos sua mensagem.'); return false;">
+                        <div class="form-group">
+                            <label for="name">Nome Completo *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Telefone *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Assunto *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Selecionar</option>
+                                <option value="duvida">Dúvida sobre um carro</option>
+                                <option value="teste">Solicitar teste</option>
+                                <option value="proposta">Fazer proposta</option>
+                                <option value="outro">Outro assunto</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Mensagem *</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h5>AutoPrime Motors</h5>
+                <p>Encontre seu carro ideal com garantia e preço justo.</p>
+            </div>
+            <div class="footer-section">
+                <h5>Links Rápidos</h5>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h5>Contato</h5>
+                <ul>
+                    <li>(11) 3000-0000</li>
+                    <li>contato@autoprime.com</li>
+                    <li>São Paulo, SP</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h5>Horário</h5>
+                <ul>
+                    <li>Seg-Sex: 9h - 18h</li>
+                    <li>Sábado: 9h - 13h</li>
+                    <li>Domingo: Fechado</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AutoPrime Motors. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

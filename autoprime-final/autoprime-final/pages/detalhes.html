@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Carro - AutoPrime Motors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="../index.html" class="logo">
+                <img src="../images/logo.png" alt="AutoPrime Motors">
+                <div class="logo-text">
+                    <h1>AutoPrime</h1>
+                    <p>SemiNovos</p>
+                </div>
+            </a>
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login">Entrar</button>
+                <button class="btn-register">Cadastrar</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- DETAILS SECTION -->
+    <section class="details-section">
+        <div class="details-container">
+            <a href="catalogo.html" class="back-btn">← Voltar ao Catálogo</a>
+            
+            <div id="car-details">
+                <!-- Conteúdo será carregado por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h5>AutoPrime Motors</h5>
+                <p>Encontre seu carro ideal com garantia e preço justo.</p>
+            </div>
+            <div class="footer-section">
+                <h5>Links Rápidos</h5>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h5>Contato</h5>
+                <ul>
+                    <li>(11) 3000-0000</li>
+                    <li>contato@autoprime.com</li>
+                    <li>São Paulo, SP</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h5>Horário</h5>
+                <ul>
+                    <li>Seg-Sex: 9h - 18h</li>
+                    <li>Sábado: 9h - 13h</li>
+                    <li>Domingo: Fechado</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AutoPrime Motors. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados dos carros
+        const carros = {
+            1: {
+                nome: "Fiat Pulse 2026",
+                preco: "R$ 98.990",
+                imagem: "../images/featured-car-1.png",
+                descricao: "SUV compacto moderno com design inovador e interior espaçoso",
+                marca: "Fiat",
+                modelo: "Pulse",
+                ano: 2026,
+                quilometragem: "0 km",
+                combustivel: "Gasolina",
+                cambio: "Automático",
+                portas: 5,
+                cor: "Branco",
+                descricaoCompleta: "O Fiat Pulse é um SUV compacto moderno com design inovador, interior espaçoso e tecnologia de ponta. Perfeito para quem busca estilo e conforto em um veículo seminovo. Oferece excelente dirigibilidade e eficiência de combustível."
+            },
+            2: {
+                nome: "Honda City Hatchback 2025",
+                preco: "R$ 113.600",
+                imagem: "../images/featured-car-2.png",
+                descricao: "Hatchback prático e econômico para o dia a dia",
+                marca: "Honda",
+                modelo: "City",
+                ano: 2025,
+                quilometragem: "5.000 km",
+                combustivel: "Gasolina",
+                cambio: "Automático",
+                portas: 5,
+                cor: "Branco",
+                descricaoCompleta: "O Honda City Hatchback é um veículo prático e econômico, ideal para o dia a dia. Oferece excelente relação entre espaço, conforto e eficiência de combustível. Com tecnologia Honda, garante segurança e confiabilidade."
+            },
+            3: {
+                nome: "Chevrolet Onix LTZ 2014",
+                preco: "R$ 45.000",
+                imagem: "../images/featured-car-3.png",
+                descricao: "Sedã compacto confiável com histórico verificado",
+                marca: "Chevrolet",
+                modelo: "Onix",
+                ano: 2014,
+                quilometragem: "85.000 km",
+                combustivel: "Gasolina",
+                cambio: "Manual",
+                portas: 4,
+                cor: "Vermelho",
+                descricaoCompleta: "O Chevrolet Onix é um sedã compacto confiável e econômico. Com histórico verificado e manutenção em dia, é uma excelente opção para quem busca um carro de qualidade com bom preço. Oferece conforto e segurança."
+            }
+        };
+
+        // Função para carregar detalhes do carro
+        function loadCarDetails() {
+            // Pegar ID da URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const carId = urlParams.get('id');
+
+            if (!carId || !carros[carId]) {
+                document.getElementById('car-details').innerHTML = '<p>Carro não encontrado.</p>';
+                return;
+            }
+
+            const carro = carros[carId];
+            const html = `
+                <div class="details-grid">
+                    <div class="details-image">
+                        <img src="${carro.imagem}" alt="${carro.nome}">
+                    </div>
+                    <div class="details-info">
+                        <h2>${carro.nome}</h2>
+                        <div class="details-price">${carro.preco}</div>
+                        <p>${carro.descricaoCompleta}</p>
+                        
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <strong>Marca:</strong> ${carro.marca}
+                            </div>
+                            <div class="spec-item">
+                                <strong>Modelo:</strong> ${carro.modelo}
+                            </div>
+                            <div class="spec-item">
+                                <strong>Ano:</strong> ${carro.ano}
+                            </div>
+                            <div class="spec-item">
+                                <strong>Quilometragem:</strong> ${carro.quilometragem}
+                            </div>
+                            <div class="spec-item">
+                                <strong>Combustível:</strong> ${carro.combustivel}
+                            </div>
+                            <div class="spec-item">
+                                <strong>Câmbio:</strong> ${carro.cambio}
+                            </div>
+                            <div class="spec-item">
+                                <strong>Portas:</strong> ${carro.portas}
+                            </div>
+                            <div class="spec-item">
+                                <strong>Cor:</strong> ${carro.cor}
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <a href="contato.html" class="hero-btn" style="text-align: center; padding: 1rem;">Solicitar Teste</a>
+                            <a href="catalogo.html" class="back-btn" style="text-align: center; padding: 1rem;">Ver Mais Carros</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('car-details').innerHTML = html;
+        }
+
+        // Carregar detalhes quando a página carregar
+        window.addEventListener('load', loadCarDetails);
+    </script>
+</body>
+</html>
